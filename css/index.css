@@ -416,6 +416,27 @@ footer a[href]:hover {
 	color: var(--contrast-text-color-link-active);
 }
 
+/* Simple Analytics badge: below the text on mobile, right of the centered text on desktop */
+.footer-badge a {
+    display: inline-block;
+    line-height: 0;
+}
+
+@media (min-width: 769px) {
+    footer {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+    }
+    .footer-text {
+        grid-column: 2;
+    }
+    .footer-badge {
+        grid-column: 3;
+        justify-self: end;
+    }
+}
+
 /* Social Media Buttons */
 .social-buttons {
     display: grid;

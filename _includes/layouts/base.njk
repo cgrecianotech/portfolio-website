@@ -52,12 +52,17 @@
 		</main>
 
 		<footer>
-			<p>
-				Built with <a href="https://www.11ty.dev/">{{ eleventy.generator }}</a>
-			</p>
-			<p>
-				Copyright &copy; 2024-2026 {{ metadata.author.name }}. All rights reserved.
-			</p>
+			<div class="footer-text">
+				<p>
+					Built with <a href="https://www.11ty.dev/">{{ eleventy.generator }}</a>
+				</p>
+				<p>
+					Copyright &copy; 2024-2026 {{ metadata.author.name }}. All rights reserved.
+				</p>
+			</div>
+			<div class="footer-badge">
+				{% include "sa-badge.njk" %}
+			</div>
 		</footer>
 
 		<!-- Scripts -->

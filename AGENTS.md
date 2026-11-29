@@ -4,15 +4,8 @@ Christian Greciano's personal site (https://christiangreciano.com): landing page
 
 ## Tech Stack
 
-Static site built with Eleventy 3 (Nunjucks + Markdown), ESM, Node 20 (`.nvmrc`). No framework, no client-side build, no tests, no linter, no CI config in the repo.
-
-## Commands
-
-- `npm install` — first time only.
-- `npm run build` — clean `_site/` and do a production build. Drafts are excluded. This is the main verification step: it must finish without errors.
-- `npm start` — dev server with live reload (http://localhost:8080). Drafts are rendered with ` (draft)` appended to the title.
-- `npm run debug` / `npm run debugstart` — same with `DEBUG=Eleventy*`.
-- `npm run add-blog-thumbnails [-- --force]` — backfill `thumbnail_image` / `thumbnail_video` front matter from each post's first content block (`scripts/add-blog-thumbnails.mjs`).
+- Static site built with Eleventy 3 (Nunjucks + Markdown), ESM, Node 20 (`.nvmrc`). - So far: No framework, no client-side build, no tests, no linter, no CI config in the repo.
+- Site is deployed manually to AWS: S3 static website hosting with CloudFront support. Contents in `_site` are manually copied to S3 and a CF cache invalidation happens for a "deployment" to production.
 
 ## Layout
 
@@ -32,29 +25,9 @@ Static site built with Eleventy 3 (Nunjucks + Markdown), ESM, Node 20 (`.nvmrc`)
 | `AIF-C01/` | Legacy Notion HTML export, **not** part of the build (outside `content/`). Don't edit or reference it. |
 | `_site/`, `.cache/` | Build output and eleventy-img cache. Gitignored; never edit or commit. |
 
-## Blog posts (most common task)
+## Blog posts
 
 Path: `content/blog/posts/YYYY/MM/NNNN_kebab-slug.md`, where `NNNN` is the next zero-padded serial (find the highest existing `NNNN_` prefix and add 1) and `MM` is zero-padded. The URL is derived from the path (`/blog/posts/2026/10/0029_slug/`), so never rename or move published posts. `content/blog/posts/2026/1/` is a legacy non-padded folder; leave it as is. The site displays the serial without leading zeros via `blogPostSerial`; `post_serial` front matter overrides it.
-
-Front matter:
-
-```yaml
----
-title: Discover NoteGPT and EurekaMind 2.0 [SPONSORED]
-description: One or two sentences; shown on post cards, in <meta>, and in the feed.
-date: 2026-10-19
-tags: ["AI", "Note Taking", "Sponsored"]
-thumbnail_image: '0029_tn_discover-notegpt-eurekamind.jpg'
-# optional:
-# thumbnail_video: "https://youtu.be/…"   # fallback card thumbnail only
-# draft: true                             # must be a boolean (zod-validated)
----
-```
-
-- `thumbnail_image` is a bare filename in `public/images/blog-img/`, not a path. Always provide it.
-- Tags: reuse existing tags with identical casing (`grep -rh '^tags:' content/blog/posts`). Two tags differing only in case slugify to the same URL and fail the build with `DuplicatePermalinkOutputError`. `all` and `posts` are reserved.
-- First content block is the hero: either a bare YouTube URL on its own line (auto-embedded by `eleventy-plugin-embed-everything`) or the thumbnail image. Then prose, `##` section headings (the `<h1>` comes from `title`).
-- Markdown is preprocessed by Nunjucks (`markdownTemplateEngine: "njk"`), raw HTML is allowed, and external `http(s)` links automatically get `target="_blank" rel="noopener noreferrer"`.
 
 Images:
 
@@ -65,7 +38,7 @@ Images:
 <img src="{{ '0029_notegpt-screenshot.png' | blogImagePath }}" alt="A screenshot of NoteGPT's offering" eleventy:ignore>
 ```
 
-Content: posts are the author's personal first-person writing. Don't rewrite voice or opinions, invent facts, or generate post prose unless explicitly asked; when asked to "add" a post, use the text provided. Fix typos/links only when asked or clearly flagged.
+Content: posts are the author's personal first-person writing. Don't rewrite voice or opinions, invent facts, or generate post prose unless explicitly asked. Fix typos/links only when asked or clearly flagged.
 
 ## Conventions and gotchas
 
@@ -85,4 +58,4 @@ Content: posts are the author's personal first-person writing. Don't rewrite voi
 
 ## Git workflow
 
-Work on a branch (e.g. `blog-post-NNNN`), open a PR to `main`. Commit messages are short and descriptive, e.g. `Blog post 0029 - Discover NoteGPT and EurekaMind`. Commit the post and its images together. Only commit/push when asked.
+Default to GitHub CLI `gh`, use MCP if missing or not logged in. Work on a branch (e.g. `blog-post-NNNN`), open a PR to `main`. Commit messages are short and descriptive, and follow Conventional Commits convention e.g. `blog: Post 0029 - Discover NoteGPT and EurekaMind` (`blog:` is a prefix for a commit that adds a new blog post, otherwise the usual `feat`, `fix`, `docs`, etc). Commit the post and its images together. Only commit/push when asked.
