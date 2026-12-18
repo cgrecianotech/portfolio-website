@@ -24,7 +24,7 @@
 		"url": "https://christiangreciano.com"
 	},
 	"engines": {
-		"node": ">=18"
+		"node": ">=22"
 	},
 	"bugs": {
 		"url": "https://github.com/GlosuU/portfolio-website/issues"

@@ -4,7 +4,7 @@ Christian Greciano's personal site (https://christiangreciano.com): landing page
 
 ## Tech Stack
 
-- Static site built with Eleventy 3 (Nunjucks + Markdown), ESM, Node 20 (`.nvmrc`). - So far: No framework, no client-side build, no tests, no linter, no CI config in the repo.
+- Static site built with Eleventy 3 (Nunjucks + Markdown), ESM, Node 24 (`.nvmrc`). - So far: No framework, no client-side build, no tests, no linter, no CI config in the repo.
 - Site is deployed manually to AWS: S3 static website hosting with CloudFront support. Contents in `_site` are manually copied to S3 and a CF cache invalidation happens for a "deployment" to production.
 
 ## Layout
