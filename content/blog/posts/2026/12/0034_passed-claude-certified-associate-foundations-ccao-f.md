@@ -3,7 +3,6 @@ title: I passed Claude Certified Associate - Foundations (CCAO-F)
 description: "Last week I passed the easiest Claude certification so far: the Claude Certified Associate - Foundations (CCAO-F). It's an AI cert for non-technical folks."
 date: 2026-12-11
 tags: ["AI", "Anthropic Certifications", "Exam Prep"]
-draft: false
 thumbnail_image: '0034_tn_ccao-f_badge-wide.png'
 ---
 <img src="{{ '0034_tn_ccao-f_badge.png' | blogImagePath }}" alt="The official Claude Certified Associate - Foundations badge" width="400" eleventy:ignore>
