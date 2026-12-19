@@ -1,6 +1,6 @@
 # Deployment
 
-Merging to `main` deploys to production. Pull requests get a build check (`.github/workflows/ci.yml`) and a Conventional Commits check (`.github/workflows/conventional-commits.yml`).
+Merging to `main` deploys to production, except when the push only touches paths in the `paths-ignore` list of `.github/workflows/deploy.yml` (docs, agent files, `infra/`, editor settings, and the PR check workflows). Pull requests get a build check (`.github/workflows/ci.yml`) and a Conventional Commits check (`.github/workflows/conventional-commits.yml`).
 
 ## Pipeline
 
