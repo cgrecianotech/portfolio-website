@@ -69,6 +69,7 @@ Resources:
               - Sid: WriteObjects
                 Effect: Allow
                 Action:
+                  - s3:GetObject
                   - s3:PutObject
                   - s3:DeleteObject
                 Resource: !Sub arn:${AWS::Partition}:s3:::${BucketName}/*
