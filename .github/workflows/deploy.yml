@@ -3,6 +3,16 @@ name: Deploy
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - ".agents/**"
+      - ".claude/**"
+      - ".vscode/**"
+      - "infra/**"
+      - "AGENTS.md"
+      - "README.md"
+      - ".github/workflows/ci.yml"
+      - ".github/workflows/conventional-commits.yml"
   workflow_dispatch:
     inputs:
       dry_run:
