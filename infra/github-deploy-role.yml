@@ -1,0 +1,85 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  GitHub Actions OIDC provider and least-privilege deploy role for christiangreciano.com
+  (S3 sync + CloudFront invalidation). The bucket and distribution are managed outside this stack.
+
+Parameters:
+  GitHubRepo:
+    Type: String
+    Default: cgrecianotech/portfolio-website
+    Description: owner/repo allowed to assume the role.
+  GitHubEnvironment:
+    Type: String
+    Default: production
+    Description: GitHub environment the deploy job runs in; only that environment can assume the role.
+  BucketName:
+    Type: String
+    Default: christiangreciano.com
+  DistributionId:
+    Type: String
+    AllowedPattern: "^E[A-Z0-9]+$"
+    Description: CloudFront distribution ID. No default, to keep it out of the public repo; pass it with --parameter-overrides.
+  CreateOidcProvider:
+    Type: String
+    AllowedValues: ["true", "false"]
+    Default: "true"
+    Description: Set to false if the account already has an OIDC provider for token.actions.githubusercontent.com.
+
+Conditions:
+  ShouldCreateOidcProvider: !Equals [!Ref CreateOidcProvider, "true"]
+
+Resources:
+  GitHubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: ShouldCreateOidcProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: portfolio-website-github-deploy
+      Description: Assumed by GitHub Actions to deploy the portfolio website.
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !If
+                - ShouldCreateOidcProvider
+                - !Ref GitHubOidcProvider
+                - !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubRepo}:environment:${GitHubEnvironment}
+      Policies:
+        - PolicyName: deploy-site
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: ListBucket
+                Effect: Allow
+                Action: s3:ListBucket
+                Resource: !Sub arn:${AWS::Partition}:s3:::${BucketName}
+              - Sid: WriteObjects
+                Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:DeleteObject
+                Resource: !Sub arn:${AWS::Partition}:s3:::${BucketName}/*
+              - Sid: InvalidateCache
+                Effect: Allow
+                Action:
+                  - cloudfront:CreateInvalidation
+                  - cloudfront:GetInvalidation
+                Resource: !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${DistributionId}
+
+Outputs:
+  DeployRoleArn:
+    Description: Set as the AWS_ROLE_ARN secret of the GitHub production environment.
+    Value: !GetAtt DeployRole.Arn

@@ -4,8 +4,8 @@ Christian Greciano's personal site (https://christiangreciano.com): landing page
 
 ## Tech Stack
 
-- Static site built with Eleventy 3 (Nunjucks + Markdown), ESM, Node 24 (`.nvmrc`). - So far: No framework, no client-side build, no tests, no linter, no CI config in the repo.
-- Site is deployed manually to AWS: S3 static website hosting with CloudFront support. Contents in `_site` are manually copied to S3 and a CF cache invalidation happens for a "deployment" to production.
+- Static site built with Eleventy 3 (Nunjucks + Markdown), ESM, Node 24 (`.nvmrc`). No framework, no client-side build, no tests, no linter.
+- Hosted on AWS: S3 static website hosting (bucket `christiangreciano.com`, us-east-1) behind CloudFront. Deployed by GitHub Actions on every push to `main` (see Deployment).
 
 ## Layout
 
@@ -22,6 +22,8 @@ Christian Greciano's personal site (https://christiangreciano.com): landing page
 | `public/` | Passthrough-copied to site root. Blog images live in `public/images/blog-img/`. |
 | `css/` | Per-area stylesheets inlined via `<style>{% include "css/x.css" %}</style>` into the CSS bundle. `css/style.css` appears unreferenced. |
 | `scripts/` | Node maintenance scripts. |
+| `.github/workflows/` | `ci.yml` (build check on PRs to `main`), `deploy.yml` (build, S3 sync, CloudFront invalidation on push to `main`). |
+| `infra/` | CloudFormation for the GitHub OIDC provider and deploy role. The bucket and distribution are not managed as IaC. |
 | `AIF-C01/` | Legacy Notion HTML export, **not** part of the build (outside `content/`). Don't edit or reference it. |
 | `_site/`, `.cache/` | Build output and eleventy-img cache. Gitignored; never edit or commit. |
 
@@ -59,3 +61,20 @@ Content: posts are the author's personal first-person writing. Don't rewrite voi
 ## Git workflow
 
 Default to GitHub CLI `gh`, use MCP if missing or not logged in. Work on a branch (e.g. `blog-post-NNNN`), open a PR to `main`. Commit messages are short and descriptive, and follow Conventional Commits convention e.g. `blog: Post 0029 - Discover NoteGPT and EurekaMind` (`blog:` is a prefix for a commit that adds a new blog post, otherwise the usual `feat`, `fix`, `docs`, etc). Commit the post and its images together. Only commit/push when asked.
+
+## Deployment
+
+- Merging to `main` deploys to production: `.github/workflows/deploy.yml` builds, runs `aws s3 sync _site/ s3://christiangreciano.com/ --delete`, then invalidates `/*` on CloudFront and waits for it to complete. Don't upload to S3 or invalidate by hand.
+- Manual run: Actions → Deploy → Run workflow on `main`; tick `dry_run` to list S3 changes without writing anything.
+- AWS auth is GitHub OIDC; there are no AWS credentials anywhere. The job runs in the `production` GitHub environment: secrets `AWS_ROLE_ARN` and `CLOUDFRONT_DISTRIBUTION_ID` (secrets so they're masked in the public Actions logs), variables `AWS_REGION` and `S3_BUCKET`. The role's trust policy only accepts tokens from that environment.
+- The repo is public: never commit the AWS account ID, role ARN, or CloudFront distribution ID. Reference them via GitHub secrets, CloudFormation pseudo-parameters, or `--parameter-overrides`.
+- The role is defined in `infra/github-deploy-role.yml` (stack `portfolio-website-github-deploy`). After changing it, redeploy locally with the `portfolioweb` AWS CLI profile (`aws login --profile portfolioweb`):
+
+```sh
+aws cloudformation deploy --profile portfolioweb --region us-east-1 \
+	--stack-name portfolio-website-github-deploy \
+	--template-file infra/github-deploy-role.yml \
+	--capabilities CAPABILITY_NAMED_IAM \
+	--parameter-overrides DistributionId="$(aws cloudfront list-distributions --profile portfolioweb \
+		--query "DistributionList.Items[?contains(Aliases.Items, 'christiangreciano.com')].Id" --output text)"
+```

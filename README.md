@@ -27,4 +27,5 @@ Run [debug mode](https://www.11ty.dev/docs/debugging/) to see all the internals.
 
 
 ## Deploying
-- Read more about [Deploying an Eleventy project](https://www.11ty.dev/docs/deployment/) to the web.
+
+Merging to `main` deploys automatically via GitHub Actions (`.github/workflows/deploy.yml`): build, sync `_site` to S3, invalidate CloudFront. Pull requests get a build check (`.github/workflows/ci.yml`). AWS access uses GitHub OIDC with the role in `infra/github-deploy-role.yml`. See the Deployment section of `AGENTS.md` for details.
