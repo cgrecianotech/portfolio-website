@@ -2,8 +2,8 @@
 
 ## Formatting
 
-- Per `.editorconfig`: tabs, LF, final newline, trimmed trailing whitespace; spaces in YAML.
-- Existing `.njk`/`.html` pages under `content/` mix in 4-space indentation; match the surrounding file rather than reformatting it.
+- Per `.editorconfig`: tabs for indentation everywhere except YAML (spaces), LF, final newline, trimmed trailing whitespace.
+- Space-aligned continuation lines inside block comments (` * `) and string literals are fine.
 
 ## Patterns
 

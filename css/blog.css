@@ -1,7 +1,7 @@
 /* ~25–50–25 on wide viewports: cap at half the viewport, with readable bounds */
 .blog-container {
-    margin: 0 auto;
-    max-width: 48em;
+	margin: 0 auto;
+	max-width: 48em;
 }
 
 .blog-title {
@@ -29,7 +29,7 @@
 	padding: 0;
 	margin: 0;
 	list-style: none;
-    align-items: center;
+	align-items: center;
 }
 .nav-item {
 	display: inline-block;
