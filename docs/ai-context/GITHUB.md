@@ -8,7 +8,7 @@ Never commit to `main` directly. Branch per change, named `<type>/<kebab-summary
 
 ## Commits and PR titles
 
-[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), all lowercase: `<type>(<optional scope>)!: <subject>`. Enforced on PR titles and every non-merge commit in the PR by `.github/workflows/conventional-commits.yml`; older commits predate the rule.
+[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) with lowercase type and scope; the subject may use any case: `<type>(<optional scope>)!: <subject>`. Enforced on PR titles and every non-merge commit in the PR by `.github/workflows/conventional-commits.yml`; older commits predate the rule.
 
 | Type | Use for |
 | - | - |
