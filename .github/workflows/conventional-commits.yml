@@ -27,12 +27,12 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          # Types per docs/ai-context/GITHUB.md; subject must start lowercase.
-          PATTERN='^(blog|feat|fix|style|refactor|perf|docs|build|ci|chore|test|revert)(\([a-z0-9._/-]+\))?!?: [^[:upper:][:space:]].*$'
+          # Types per docs/ai-context/GITHUB.md; type and scope lowercase, subject free-form.
+          PATTERN='^(blog|feat|fix|style|refactor|perf|docs|build|ci|chore|test|revert)(\([a-z0-9._/-]+\))?!?: [^[:space:]].*$'
           failed=0
           check() {
             if [[ ! "$2" =~ $PATTERN ]]; then
-              echo "::error::$1 does not follow Conventional Commits (lowercase): '$2'"
+              echo "::error::$1 does not follow Conventional Commits: '$2'"
               failed=1
             fi
           }
@@ -41,7 +41,7 @@ jobs:
             check "Commit subject" "$subject"
           done < <(git log --no-merges --format=%s "$BASE_SHA..$HEAD_SHA")
           if [[ $failed -ne 0 ]]; then
-            echo "Expected '<type>(<optional scope>)!: <lowercase subject>', e.g. 'blog: post 0036 - my title' or 'fix(ci): pin rclone'."
+            echo "Expected '<type>(<optional scope>)!: <subject>', e.g. 'blog: post 0036 - my title' or 'fix(ci): pin rclone'."
             echo "Allowed types: blog, feat, fix, style, refactor, perf, docs, build, ci, chore, test, revert."
             exit 1
           fi
