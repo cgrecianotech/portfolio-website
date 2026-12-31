@@ -15,11 +15,25 @@ Folks, it's the last day of 2026! This past year has gone by really fast for me,
 
 First, let's look at the wishlist I had for 2026, which I presented one year ago in [this blog post](https://christiangreciano.com/blog/posts/2025/12/0012_my-wishlist-for-2026/):
 
-1. *Let's see AI finally create some new jobs. And I'm referring to something more than the joking "I can fix your vibe coded app" descriptions.* -> 2026 has seen a big demand for Senior AI Engineers, Forward Deployed Engineers, and plenty more! There is a huge demand for **seniors who can build and do stuff with AI** in the software industry, so this wish came true. 😀
-2. *Let's have some of those new jobs be ideal for juniors in tech who just need to get a foot on the door and gain experience.* -> This wish has sadly **NOT** come true yet. 😭 Juniors are more confused than ever, and for good reason. They don't know whether they should learn to code or not, and entry-level and junior-level positions continue to shrink in number. This is NOT sustainable, though. We will need seniors in the future, so where will they come from? I don't buy the narrative that AI will automate all jobs, not even the digital jobs.
-3. *Let's see some platforms and algorithms promoting genuine human content instead of AI slop.* -> This has **partly** been fulfilled. LinkedIn, for example, introduced a "Seems Like AI Slop" button. Instagram is tagging AI-generated content. Low-effort AI content still runs rampant on the internet, but I feel the fight against it will continue.
-4. *Let's answer negativity with more positivity. No need to lie about anything, but we humans can choose to put a positive spin to pretty much any scenario.* -> I am happy to say that I have certainly found people who are very optimistic about what lies ahead. I'm thinking of people like [Matt Pocock](https://x.com/mattpocockuk), [David Heinemeier Hansson](https://x.com/dhh), or [Kun Chen](https://x.com/kunchenguid). There's still plenty of pessimism in the industry, but you can choose to follow whoever you resonate with!
-5. *Let's get out of our comfort zone more often, especially when we know it's the right thing to do. Don't let algorithms and consumerism dictate all your choices, just because it's the easy thing to do.* -> Whether this wish came true depends entirely on YOU. 😅 I've seen some people step out of their comfort zone and others stay in theirs. I want to believe that I have actively chosen to go out of my comfort zone more often. For example, as I mentioned earlier, I learned to let coding agents do much more of the work this year.
+> *1. Let's see AI finally create some new jobs. And I'm referring to something more than the joking "I can fix your vibe coded app" descriptions.*
+
+2026 has seen a big demand for Senior AI Engineers, Forward Deployed Engineers, and plenty more! There is a huge demand for **seniors who can build and do stuff with AI** in the software industry, so this wish came true. 😀
+
+> *2. Let's have some of those new jobs be ideal for juniors in tech who just need to get a foot on the door and gain experience.*
+
+This wish has sadly **NOT** come true yet. 😭 Juniors are more confused than ever, and for good reason. They don't know whether they should learn to code or not, and entry-level and junior-level positions continue to shrink in number. This is NOT sustainable, though. We will need seniors in the future, so where will they come from? I don't buy the narrative that AI will automate all jobs, not even the digital jobs.
+
+> *3. Let's see some platforms and algorithms promoting genuine human content instead of AI slop.*
+
+This has **partly** been fulfilled. LinkedIn, for example, introduced a "Seems Like AI Slop" button. Instagram is tagging AI-generated content. Low-effort AI content still runs rampant on the internet, but I feel the fight against it will continue.
+
+> *4. Let's answer negativity with more positivity. No need to lie about anything, but we humans can choose to put a positive spin to pretty much any scenario.*
+
+I am happy to say that I have certainly found people who are very optimistic about what lies ahead. I'm thinking of people like [Matt Pocock](https://x.com/mattpocockuk), [David Heinemeier Hansson](https://x.com/dhh), or [Kun Chen](https://x.com/kunchenguid). There's still plenty of pessimism in the industry, but you can choose to follow whoever you resonate with!
+
+> *5. Let's get out of our comfort zone more often, especially when we know it's the right thing to do. Don't let algorithms and consumerism dictate all your choices, just because it's the easy thing to do.*
+
+Whether this wish came true depends entirely on YOU. 😅 I've seen some people step out of their comfort zone and others stay in theirs. I want to believe that I have actively chosen to go out of my comfort zone more often. For example, as I mentioned earlier, I learned to let coding agents do much more of the work this year.
 
 ## My Wishlist for 2027
 
